@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tombola in TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--panno:#6d1420;--scuro:#4a0b14;--legno:#f1d9a7;--inchiostro:#32150c;--mandarino:#ff9418}
+*{box-sizing:border-box;margin:0}
+body{background:var(--panno);color:var(--legno);font:600 clamp(14px,1.25vw,30px) Nunito,sans-serif}
+button,input,select{font:800 1em Nunito,sans-serif;border-radius:.5em;border:.15em solid var(--legno);padding:.5em .9em;background:var(--scuro);color:var(--legno)}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:.25em solid #fff;outline-offset:.15em}
+h1,h2,.num,.big{font-family:'Alfa Slab One',Georgia,serif;font-weight:400}
+#gioco{min-height:100vh;padding:2vh 2vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:2vw;align-items:center}
+aside{text-align:center;display:grid;gap:2vh;justify-items:center}
+h1{font-size:2em}
+.big{width:min(25vw,44vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--legno);color:var(--inchiostro);font-size:min(12vw,21vh);border:.06em double var(--inchiostro);box-shadow:0 .08em 0 #a9854c}
+.big.pop{animation:pop .5s}
+@keyframes pop{from{transform:scale(.6) rotate(-25deg)}}
+@media(prefers-reduced-motion:reduce){.big.pop{animation:none}}
+#smorfia{font-size:1.7em;font-weight:800;min-height:2.6em}
+#ultimi{display:flex;gap:.6em;min-height:2.4em}
+#ultimi span{width:2.4em;height:2.4em;border-radius:50%;border:.15em solid var(--legno);display:grid;place-items:center}
+.riga{display:flex;gap:.5em;flex-wrap:wrap;justify-content:center}
+#estrai{font-size:1.5em;background:var(--mandarino);color:var(--inchiostro);border-color:var(--mandarino)}
+#tabellone{display:grid;grid-template-columns:repeat(10,1fr);gap:.5vmin}
+.num{aspect-ratio:1/.92;display:grid;place-items:center;font-size:min(3vw,5vh);background:var(--scuro);border-radius:.25em}
+.num.on{background:var(--mandarino);color:var(--inchiostro)}
+.num.last{outline:.15em solid #fff}
+@media(max-aspect-ratio:1/1){#gioco{grid-template-columns:1fr}.big{width:60vw;font-size:28vw}.num{font-size:4.5vw}}
+/* Natale */
+:root{--panno:#0f3d2e;--scuro:#0a2a20;--legno:#fff4d6;--inchiostro:#3a0d12;--mandarino:#ffc93c;--rosso:#c3122f}
+body{background:radial-gradient(circle at 50% 0,#1d6b4c,var(--panno) 45%,#061a14) fixed;min-height:100vh}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:2.2vh;background:radial-gradient(circle,#ff4b4b 30%,transparent 38%) 0 0/12vw 100%,radial-gradient(circle,#ffd23f 30%,transparent 38%) 3vw 0/12vw 100%,radial-gradient(circle,#4bd0ff 30%,transparent 38%) 6vw 0/12vw 100%,radial-gradient(circle,#7dff7a 30%,transparent 38%) 9vw 0/12vw 100%;animation:luci 1.6s steps(2) infinite}
+@keyframes luci{50%{filter:brightness(.55)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(3px 3px at 20% 30%,#fff 50%,transparent 60%) 0 0/230px 230px,radial-gradient(2px 2px at 70% 60%,#fff 50%,transparent 60%) 0 0/170px 170px,radial-gradient(4px 4px at 45% 80%,#fffc 50%,transparent 60%) 0 0/310px 310px;opacity:.55;animation:neve 18s linear infinite}
+@keyframes neve{to{background-position:0 2300px,0 1700px,0 3100px}}
+h1{color:var(--mandarino);text-shadow:0 .08em 0 var(--rosso);line-height:1.2}
+h1::before,h1::after{content:"🎄";margin:0 .2em}
+.big{position:relative;margin-top:4vh;background:radial-gradient(circle at 32% 28%,#ff8a8a,var(--rosso) 35%,#6e0518);color:#fff;border:.04em solid var(--mandarino);box-shadow:0 0 .35em #ffc93c88;text-shadow:0 .05em .05em #0008}
+.big::before{content:"";position:absolute;bottom:98%;left:42%;width:16%;height:9%;border-radius:.04em .04em 0 0;background:linear-gradient(90deg,#a87b16,#ffe38a,#a87b16)}
+.num{border-radius:50%;border:2px solid #fff4d633}
+.num.on{background:radial-gradient(circle at 32% 28%,#ff8a8a,var(--rosso) 40%,#7d071c);color:#fff;border-color:var(--mandarino)}
+.num.last{outline:.2em solid var(--mandarino);box-shadow:0 0 1em var(--mandarino)}
+#estrai{background:var(--rosso);color:#fff;border-color:var(--mandarino)}
+#tabellone{padding:1vmin;border:.3em solid var(--mandarino);border-radius:1em;background:#0005}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+.comandi{width:100%;max-width:28em;display:grid;gap:.8em}
+#estrai{width:100%;padding:.5em;border-radius:2em;font-size:1.9em;box-shadow:0 .18em 0 #6e0518}
+#estrai:active{transform:translateY(.1em);box-shadow:0 .08em 0 #6e0518}
+.automatico{display:flex;gap:.8em;align-items:center;justify-content:space-between;background:#0005;border-radius:2em;padding:.4em .9em .4em .4em}
+.automatico button{flex:1;border-radius:2em}
+.opzioni{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.opzioni button{font-size:.85em;padding:.6em .3em;border-width:2px;background:#0005}
+</style>
+</head>
+<body>
+<main id="gioco">
+  <aside>
+    <h1>Tombola di Natale</h1>
+    <div class="big" id="big" aria-live="polite">?</div>
+    <p id="smorfia">Premi “Estrai” per cominciare</p>
+    <div id="ultimi"></div>
+    <div class="comandi">
+      <button id="estrai">Estrai</button>
+      <div class="automatico">
+        <button id="auto">Automatico</button>
+        <label>ogni <select id="tempo"><option value="4">4 s</option><option value="6" selected>6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label>
+      </div>
+      <div class="opzioni">
+        <button id="voce">Voce: sì</button><button id="schermo">Schermo intero</button><button id="nuova">Nuova partita</button>
+      </div>
+    </div>
+  </aside>
+  <section>
+    <div id="tabellone"></div>
+    
+    <p id="conta" style="text-align:center;margin-top:1vh"></p>
+  </section>
+</main>
+
+<script>
+const SMORFIA = `L’Italia|La bambina|La gatta|Il maiale|La mano|Quella che guarda a terra|Il vaso|La Madonna|La figliolanza|I fagioli
+I topolini|Il soldato|Sant’Antonio|L’ubriaco|Il ragazzo|Il fondoschiena|La sfortuna|Il sangue|La risata|La festa
+La donna|Il pazzo|Lo scemo|Le guardie|Natale|Nanninella|Il pitale|Il seno|Il padre dei bambini|Le palle del tenente
+Il padrone di casa|Il capitone|Gli anni di Cristo|La testa|L’uccellino|Le nacchere|Il monaco|Le mazzate|La corda al collo|La noia
+Il coltello|Il caffè|La donna al balcone|Le carceri|Il vino buono|I soldi|Il morto|Il morto che parla|Il pezzo di carne|Il pane
+Il giardino|La mamma|Il vecchio|Il cappello|La musica|La caduta|Il gobbo|Il pacco|I peli|Si lamenta
+Il cacciatore|Il morto ammazzato|La sposa|La marsina|Il pianto|Le due zitelle|Il totano nella chitarra|La zuppa cotta|Sottosopra|Il palazzo
+L’uomo di poco conto|La meraviglia|L’ospedale|La grotta|Pulcinella|La fontana|I diavoletti|La bella figliola|Il ladro|La bocca
+I fiori|La tavola imbandita|Il maltempo|La chiesa|Le anime del purgatorio|La bottega|I pidocchi|I caciocavalli|La vecchia|La paura`.split(/[|\n]/);
+const $ = id => document.getElementById(id);
+let S = {usciti:[], vinti:[], voce:true}, timer = null, armato = null;
+try { S = JSON.parse(localStorage.getItem('tombola')) || S; } catch(e){}
+const salva = () => { try { localStorage.setItem('tombola', JSON.stringify(S)); } catch(e){} };
+
+function disegna(){
+  const u = S.usciti, n = u[u.length-1];
+  $('big').textContent = n || '?';
+  $('smorfia').textContent = n ? SMORFIA[n-1] : 'Premi “Estrai” per cominciare';
+  $('ultimi').innerHTML = u.slice(-6,-1).reverse().map(x=>`<span>${x}</span>`).join('');
+  [...$('tabellone').children].forEach((c,i)=>{
+    c.classList.toggle('on', u.includes(i+1));
+    c.classList.toggle('last', i+1===n);
+  });
+  $('conta').textContent = `Estratti ${u.length} di 90`;
+  $('voce').textContent = 'Voce: ' + (S.voce ? 'sì' : 'no');
+}
+// Il browser non indica il genere delle voci: le femminili si riconoscono dal nome
+const FEMMINILI = /elsa|isabella|alice|federica|paola|emma|fabiola|fiamma|imelda|irma|palmira|pierina|google italiano|female/i;
+function voceFemminile(){
+  const it = speechSynthesis.getVoices().filter(v => /^it/i.test(v.lang));
+  return it.find(v => FEMMINILI.test(v.name));
+}
+if(window.speechSynthesis) speechSynthesis.getVoices(); // avvia il caricamento delle voci
+function parla(t){
+  if(!S.voce || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const m = new SpeechSynthesisUtterance(t); m.lang='it-IT'; m.rate=.9;
+  const v = voceFemminile(); if(v) m.voice = v; else m.pitch = 1.3;
+  speechSynthesis.speak(m);
+}
+function estrai(){
+  const liberi = [...Array(90)].map((_,i)=>i+1).filter(x=>!S.usciti.includes(x));
+  if(!liberi.length) return ferma();
+  const n = liberi[Math.floor(Math.random()*liberi.length)];
+  S.usciti.push(n); salva(); disegna();
+  $('big').classList.remove('pop'); void $('big').offsetWidth; $('big').classList.add('pop');
+  parla(`${n}. ${SMORFIA[n-1]}`);
+}
+function ferma(){ clearInterval(timer); timer=null; $('auto').textContent='Automatico'; }
+
+for(let i=1;i<=90;i++) $('tabellone').insertAdjacentHTML('beforeend', `<div class="num">${i}</div>`);
+$('estrai').onclick = estrai;
+$('auto').onclick = () => { if(timer) return ferma(); $('auto').textContent='Pausa'; estrai(); timer=setInterval(estrai,$('tempo').value*1000); };
+$('tempo').value = S.tempo || '6';
+$('tempo').onchange = () => { S.tempo=$('tempo').value; salva(); if(timer){ clearInterval(timer); timer=setInterval(estrai,S.tempo*1000); } };
+$('voce').onclick = () => { S.voce=!S.voce; salva(); disegna(); };
+$('nuova').onclick = () => {
+  const b=$('nuova');
+  if(!armato){ b.textContent='Premi ancora per azzerare'; armato=setTimeout(()=>{armato=null;b.textContent='Nuova partita'},3000); return; }
+  clearTimeout(armato); armato=null; b.textContent='Nuova partita';
+  ferma(); S.usciti=[]; S.vinti=[]; salva(); disegna();
+};
+$('schermo').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+// Spazio estrae (anche da tastiera o telecomando wireless)
+document.addEventListener('keydown', e => {
+  if(e.code==='Space' && e.target.tagName!=='SELECT'){ e.preventDefault(); if(!e.repeat) estrai(); }
+});
+disegna(); $('estrai').focus();
+</script>
+</body>
+</html>
