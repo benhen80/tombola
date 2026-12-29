@@ -54,6 +54,22 @@ h1::before,h1::after{content:"🎄";margin:0 .2em}
 .automatico button{flex:1;border-radius:2em}
 .opzioni{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
 .opzioni button{font-size:.85em;padding:.6em .3em;border-width:2px;background:#0005}
+/* Tutto in una schermata (schermi orizzontali) */
+@media(min-aspect-ratio:1/1){
+html,body{height:100%;overflow:hidden}
+body{min-height:0;font-size:min(1.25vw,2.2vh)}
+#gioco{height:100vh;height:100dvh;min-height:0;padding:4vh 2vw 2vh;grid-template-rows:minmax(0,1fr)}
+aside{gap:1.2vh;min-height:0}
+h1{font-size:1.7em}
+.big{width:min(22vw,30vh);font-size:min(11vw,14vh);margin-top:2.5vh}
+#smorfia{font-size:1.4em;min-height:2.5em;line-height:1.2}
+#ultimi{min-height:2.4em}
+.comandi{gap:.6em}
+#estrai{font-size:1.6em;padding:.35em}
+section{display:flex;flex-direction:column;height:100%;min-height:0}
+#tabellone{flex:1;min-height:0;grid-template-rows:repeat(9,minmax(0,1fr))}
+.num{aspect-ratio:auto;min-height:0;border-radius:2em;font-size:min(3vw,5vh)}
+}
 </style>
 </head>
 <body>
