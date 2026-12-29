@@ -70,6 +70,20 @@ section{display:flex;flex-direction:column;height:100%;min-height:0}
 #tabellone{flex:1;min-height:0;grid-template-rows:repeat(9,minmax(0,1fr))}
 .num{aspect-ratio:auto;min-height:0;border-radius:2em;font-size:min(3vw,5vh)}
 }
+/* TV: palco fisso 1920x1080, ridotto via script */
+html.tv,.tv body{width:100%;height:100%;overflow:hidden;min-height:0}
+.tv body{font-size:24px}
+.tv #gioco{position:absolute;left:50%;top:50%;width:1920px;height:1080px;min-height:0;margin:-540px 0 0 -960px;padding:50px 40px 30px;display:grid;grid-template-columns:560px 1240px;grid-template-rows:1000px;grid-gap:40px}
+.tv aside{grid-gap:14px;align-content:center}
+.tv h1{font-size:46px}
+.tv .big{width:340px;height:340px;font-size:165px;margin-top:30px}
+.tv #smorfia{font-size:34px;min-height:82px}
+.tv #ultimi{min-height:58px}
+.tv .comandi{max-width:540px}
+.tv #estrai{font-size:42px;padding:12px}
+.tv section{display:block;height:auto}
+.tv #tabellone{grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(9,95px);grid-gap:8px;padding:16px}
+.tv .num{aspect-ratio:auto;font-size:50px;border-radius:50px}
 </style>
 </head>
 <body>
@@ -131,6 +145,16 @@ function voceFemminile(){
   return it.find(v => FEMMINILI.test(v.name));
 }
 if(window.speechSynthesis) speechSynthesis.getVoices(); // avvia il caricamento delle voci
+// File registrati in audio/; se non si caricano, prova la voce del browser
+const lettore = new Audio();
+function suona(n){
+  if(!S.voce) return;
+  const riserva = () => parla(n + '. ' + SMORFIA[n-1]);
+  lettore.onerror = riserva;
+  lettore.src = 'audio/' + n + '.mp3';
+  const p = lettore.play();
+  if(p) p.catch(function(){});
+}
 function parla(t){
   if(!S.voce || !window.speechSynthesis) return;
   speechSynthesis.cancel();
@@ -144,7 +168,7 @@ function estrai(){
   const n = liberi[Math.floor(Math.random()*liberi.length)];
   S.usciti.push(n); salva(); disegna();
   $('big').classList.remove('pop'); void $('big').offsetWidth; $('big').classList.add('pop');
-  parla(`${n}. ${SMORFIA[n-1]}`);
+  suona(n);
 }
 function ferma(){ clearInterval(timer); timer=null; $('auto').textContent='Automatico'; }
 
@@ -153,18 +177,25 @@ $('estrai').onclick = estrai;
 $('auto').onclick = () => { if(timer) return ferma(); $('auto').textContent='Pausa'; estrai(); timer=setInterval(estrai,$('tempo').value*1000); };
 $('tempo').value = S.tempo || '6';
 $('tempo').onchange = () => { S.tempo=$('tempo').value; salva(); if(timer){ clearInterval(timer); timer=setInterval(estrai,S.tempo*1000); } };
-$('voce').onclick = () => { S.voce=!S.voce; salva(); disegna(); };
+$('voce').onclick = () => { S.voce=!S.voce; if(!S.voce) lettore.pause(); salva(); disegna(); };
 $('nuova').onclick = () => {
   const b=$('nuova');
   if(!armato){ b.textContent='Premi ancora per azzerare'; armato=setTimeout(()=>{armato=null;b.textContent='Nuova partita'},3000); return; }
   clearTimeout(armato); armato=null; b.textContent='Nuova partita';
   ferma(); S.usciti=[]; S.vinti=[]; salva(); disegna();
 };
-$('schermo').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+$('schermo').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
 // Spazio estrae (anche da tastiera o telecomando wireless)
 document.addEventListener('keydown', e => {
   if(e.code==='Space' && e.target.tagName!=='SELECT'){ e.preventDefault(); if(!e.repeat) estrai(); }
 });
+function adatta(){
+  const w=window.innerWidth, h=window.innerHeight, tv=w>=h;
+  document.documentElement.classList.toggle('tv', tv);
+  // 0.96 lascia un margine per le TV che tagliano i bordi
+  $('gioco').style.transform = tv ? 'scale(' + Math.min(w/1920, h/1080)*0.96 + ')' : '';
+}
+window.addEventListener('resize', adatta); adatta();
 disegna(); $('estrai').focus();
 </script>
 </body>
